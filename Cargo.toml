@@ -1,0 +1,74 @@
+[package]
+name = "image-scanner"
+version = "2.0.0"
+edition = "2021"
+authors = ["Open Source Contributors"]
+description = "High-performance image scanner for local directories, web servers, and Azure Blob Storage"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/image-scanner/image-scanner"
+homepage = "https://github.com/image-scanner/image-scanner"
+keywords = ["image", "scanner", "azure", "web", "crawler"]
+categories = ["command-line-utilities", "filesystem", "web-programming"]
+
+[dependencies]
+# Parcours de fichiers performant
+walkdir = "2.4"
+
+# Parallélisation pour performance maximale
+rayon = "1.8"
+
+# Arguments en ligne de commande
+clap = { version = "4.4", features = ["derive"] }
+
+# Sérialisation JSON/CSV
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+csv = "1.3"
+
+# Détection MIME par magic bytes
+infer = "0.15"
+
+# Barre de progression
+indicatif = { version = "0.17", features = ["rayon"] }
+
+# Gestion des erreurs
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+log = "0.4"
+env_logger = "0.10"
+
+# Date/heure pour les rapports
+chrono = { version = "0.4", features = ["serde"] }
+
+# ===== SUPPORT WEB =====
+# Client HTTP async
+reqwest = { version = "0.11", features = ["json", "stream", "rustls-tls"], default-features = false }
+
+# Runtime async
+tokio = { version = "1.35", features = ["rt-multi-thread", "macros", "fs", "io-util"] }
+
+# Parser HTML pour extraire les liens
+scraper = "0.18"
+
+# Manipulation d'URLs
+url = "2.5"
+
+# Async streams
+futures = "0.3"
+
+# Regex pour filtrage avancé
+regex = "1.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+opt-level = 0
+debug = true
